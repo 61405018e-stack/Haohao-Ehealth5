@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好好生活點數制度｜填寫表單</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff7f3 0%, #f8e6df 100%);
+      color: #5a3b32;
+    }
+
+    header {
+      padding: 48px 20px 36px;
+      text-align: center;
+      background: #fffaf6;
+      border-bottom: 1px solid #f0d8cf;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #ffe1df;
+      color: #d86f6c;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      color: #e87872;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      margin: 18px auto 0;
+      max-width: 780px;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #7b5b50;
+    }
+
+    main {
+      width: min(1040px, calc(100% - 32px));
+      margin: 32px auto 56px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #f0d5cc;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(168, 101, 86, 0.12);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: #c95f5a;
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 22px 0 12px;
+      color: #8a5a4a;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #e8c8bd;
+      border-radius: 14px;
+      font-size: 16px;
+      color: #5a3b32;
+      background: #fffdfb;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #e87872;
+      box-shadow: 0 0 0 4px rgba(232, 120, 114, 0.14);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .activity {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid #f1d9d1;
+      border-radius: 18px;
+      background: #fffaf6;
+    }
+
+    .activity input {
+      width: 20px;
+      height: 20px;
+    }
+
+    .points {
+      font-weight: 800;
+      color: #e87872;
+      white-space: nowrap;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffe4e2, #fff4eb);
+      border: 1px solid #f1cbc3;
+    }
+
+    .total {
+      font-size: 42px;
+      font-weight: 900;
+      color: #d8605d;
+    }
+
+    .privacy {
+      line-height: 1.8;
+      color: #6c5149;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #e87872;
+      color: white;
+    }
+
+    .secondary {
+      background: #fff1ee;
+      color: #c95f5a;
+      border: 1px solid #edc9c2;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff7f3;
+      border: 1px solid #efd0c8;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #8a6b62;
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .activity {
+        grid-template-columns: 28px 1fr;
+      }
+
+      .points {
+        grid-column: 2;
+      }
+
+      .summary {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">WHO 第六步驟 Do｜創意介入措施</div>
+    <h1>好好生活點數制度</h1>
+    <p class="subtitle">
+      以「家庭友善、健康生活、心理支持、職場安全」作為共同名稱，降低參與門檻，鼓勵員工使用健康資源、完成訓練並提出友善職場建議。
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>一、基本資料</h2>
+      <div class="grid">
+        <div>
+          <label for="name">姓名或暱稱</label>
+          <input id="name" type="text" placeholder="例如：王小好" />
+        </div>
+        <div>
+          <label for="role">身分別</label>
+          <select id="role">
+            <option value="員工">員工</option>
+            <option value="主管">主管</option>
+            <option value="人資或職護">人資或職護</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div>
+          <label for="department">部門</label>
+          <input id="department" type="text" placeholder="例如：行政部、人資部、門市部" />
+        </div>
+        <div>
+          <label for="date">填寫日期</label>
+          <input id="date" type="date" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>二、點數累積項目</h2>
+      <p class="privacy">請勾選已完成的項目。此制度不要求公開懷孕或健康狀態，重點在於鼓勵員工使用資源、參與訓練與提出需求。</p>
+
+      <div class="activity-list" id="activityList">
+        <label class="activity">
+          <input type="checkbox" data-points="50" data-title="完成母性健康或家庭友善制度線上課程" />
+          <span>完成母性健康或家庭友善制度線上課程</span>
+          <span class="points">50 點</span>
+        </label>
+        <label class="activity">
+          <input type="checkbox" data-points="30" data-title="完成匿名健康需求問卷" />
+          <span>完成匿名健康需求問卷</span>
+          <span class="points">30 點</span>
+        </label>
+        <label class="activity">
+          <input type="checkbox" data-points="50" data-title="完成母性健康風險自評" />
+          <span>完成母性健康風險自評</span>
+          <span class="points">50 點</span>
+        </label>
+        <label class="activity">
+          <input type="checkbox" data-points="100" data-title="主管完成情境卡訓練" />
+          <span>主管完成情境卡訓練</span>
+          <span class="points">100 點</span>
+        </label>
+        <label class="activity">
+          <input type="checkbox" data-points="100" data-title="產後復職員工完成 100 天復職檢核" />
+          <span>產後復職員工完成 100 天復職檢核</span>
+          <span class="points">100 點</span>
+        </label>
+        <label class="activity">
+          <input type="checkbox" data-points="50" data-title="員工提出友善職場改善建議" />
+          <span>員工提出友善職場改善建議</span>
+          <span class="points">50 點</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、想兌換的支持資源</h2>
+      <div class="grid">
+        <div>
+          <label for="reward">兌換項目</label>
+          <select id="reward">
+            <option value="尚未決定">尚未決定</option>
+            <option value="營養諮詢">營養諮詢</option>
+            <option value="心理諮商">心理諮商</option>
+            <option value="物理治療">物理治療</option>
+            <option value="托育臨時支援">托育臨時支援</option>
+            <option value="交通補助">交通補助</option>
+            <option value="健康課程">健康課程</option>
+            <option value="居家照護用品">居家照護用品</option>
+          </select>
+        </div>
+        <div>
+          <label for="contact">聯絡方式</label>
+          <input id="contact" type="text" placeholder="Email 或電話，可填可不填" />
+        </div>
+      </div>
+
+      <h3>友善職場建議或需求</h3>
+      <textarea id="suggestion" placeholder="可以寫下希望公司提供的支持，例如：彈性工時、友善會議安排、復職追蹤、心理支持等。"></textarea>
+    </section>
+
+    <section class="card">
+      <div class="summary">
+        <div>
+          <h2>目前累積點數</h2>
+          <p class="privacy">系統會依照勾選項目自動加總。</p>
+        </div>
+        <div class="total"><span id="totalPoints">0</span> 點</div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="generateResult()">產生填寫結果</button>
+        <button class="secondary" onclick="copyResult()">複製結果</button>
+        <button class="secondary" onclick="window.print()">列印或另存 PDF</button>
+      </div>
+
+      <div id="result" class="result"></div>
+    </section>
+  </main>
+
+  <footer>
+    好好生活 E-health 母性健康平台｜本頁面為點數制度填寫示範，不公開標示個人健康狀態。
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-points]');
+    const totalPoints = document.getElementById('totalPoints');
+    const resultBox = document.getElementById('result');
+    const dateInput = document.getElementById('date');
+
+    dateInput.valueAsDate = new Date();
+
+    function calculateTotal() {
+      let total = 0;
+      checkboxes.forEach(item => {
+        if (item.checked) total += Number(item.dataset.points);
+      });
+      totalPoints.textContent = total;
+      return total;
+    }
+
+    checkboxes.forEach(item => item.addEventListener('change', calculateTotal));
+
+    function getSelectedActivities() {
+      const selected = [];
+      checkboxes.forEach(item => {
+        if (item.checked) {
+          selected.push(`${item.dataset.title}：${item.dataset.points} 點`);
+        }
+      });
+      return selected;
+    }
+
+    function generateResult() {
+      const name = document.getElementById('name').value || '未填寫';
+      const role = document.getElementById('role').value;
+      const department = document.getElementById('department').value || '未填寫';
+      const date = document.getElementById('date').value || '未填寫';
+      const reward = document.getElementById('reward').value;
+      const contact = document.getElementById('contact').value || '未填寫';
+      const suggestion = document.getElementById('suggestion').value || '無';
+      const total = calculateTotal();
+      const selected = getSelectedActivities();
+
+      const text = `【好好生活點數制度填寫結果】\n\n姓名或暱稱：${name}\n身分別：${role}\n部門：${department}\n填寫日期：${date}\n\n已完成項目：\n${selected.length ? selected.map(item => '・' + item).join('\n') : '・尚未勾選項目'}\n\n累積點數：${total} 點\n想兌換的支持資源：${reward}\n聯絡方式：${contact}\n\n友善職場建議或需求：\n${suggestion}\n\n隱私提醒：本制度不要求公開懷孕或健康狀態，僅作為健康支持與參與度提升機制。`;
+
+      resultBox.textContent = text;
+      resultBox.style.display = 'block';
+      return text;
+    }
+
+    async function copyResult() {
+      const text = resultBox.style.display === 'block' ? resultBox.textContent : generateResult();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('已複製填寫結果！');
+      } catch (error) {
+        alert('無法自動複製，請手動選取結果文字複製。');
+      }
+    }
+  </script>
+</body>
+</html>
